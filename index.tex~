@@ -1,0 +1,232 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  ignorenonframetext,
+  aspectratio=1610,
+]{beamer}
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{part title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{part title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\newif\ifbibliography
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage{mdwlist}
+\usepackage{xr}
+\usepackage{units}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage{latexsym}
+\usepackage{multicol}
+\usepackage{dirtree}
+\usepackage{keystroke}
+\usepackage{url}
+\usepackage{hyperref}
+%\usepackage[space]{grffile}
+\usepackage{listings}
+\usepackage{color}
+
+%\setbeamerfont{institute}{size=\fontsize{7pt}{8pt}}
+%\setbeamerfont{date}{size=\fontsize{7pt}{8pt}}
+
+
+%\usetheme{Boadilla}
+\usetheme[compress]{Dresden}
+%\makeatletter
+%\defbeamertemplate*{title page}{mytitlepage}[1][]
+%{
+%  \vbox{}
+%  \vfill
+%  \begin{centering}
+%    \begin{beamercolorbox}[sep=8pt,center,#1]{}
+%      \usebeamerfont{title}\inserttitle\par%
+%      \ifx\insertsubtitle\@empty%
+%      \else%
+%        \vskip0.25em%
+%        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+%      \fi%     
+%    \end{beamercolorbox}%
+%    \vskip1em\par
+%    \begin{beamercolorbox}[sep=8pt,center,#1]{author}
+%      \usebeamerfont{author}\insertauthor
+%    \end{beamercolorbox}
+%    \begin{beamercolorbox}[sep=8pt,center,#1]{institute}
+%      \usebeamerfont{institute}\insertinstitute
+%   \end{beamercolorbox}
+%    \begin{beamercolorbox}[sep=8pt,center,#1]{date}
+%      \usebeamerfont{date}\insertdate
+%    \end{beamercolorbox}\vskip0.5em
+%    {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+%  \end{centering}
+%  \vfill
+%}
+%\makeatother
+
+%\definecolor{Cipher}{RGB}{83,121,170}
+%\setbeamercolor{title}{fg=Cipher}
+%\setbeamercolor{frametitle}{fg=Cipher}
+%\setbeamercolor{structure}{fg=Cipher}
+%\setbeamercolor{part title}{fg=Cipher, bg=}
+%%\setbeamerfont{part title}{series=\bfseries, size = \Huge}
+
+%\setbeamertemplate{footline}[text line]{} % empty footer
+%\setbeamercovered{transparent}
+%\addtobeamertemplate{frametitle}{\vskip1cm}{}
+%\setbeamertemplate{navigation symbols}{}
+
+%\pgfdeclareimage[height=1.6cm, width=2.5cm]{logo}{logo.jpg}
+%\logo{\pgfuseimage{logo}}
+
+\def\begincols{\begin{columns}}
+\def\begincol{\begin{column}}
+\def\endcol{\end{column}}
+\def\endcols{\end{columns}}
+
+
+\newcommand*\oldmacro{}%
+\let\oldmacro\insertshorttitle%
+\renewcommand*\insertshorttitle{%
+  \oldmacro\hfill%
+  \insertframenumber\,/\,\inserttotalframenumber}
+
+
+%logo of my university
+\titlegraphic{\includegraphics[width=4cm]{imgs/asu_logo.png}\hspace*{0cm}\vspace{0cm}%~%
+   %\includegraphics[width=2cm]{ecoevo.jpg}
+}
+
+
+%\usebackgroundtemplate{\pgfuseimage{logo}}
+%%\usebackgroundtemplate{\includegraphics[width=\paperwidth]{Farr_CIPHER_Template.png}}
+%\lstset{
+%basicstyle=\small\ttfamily,
+%language=SQL,
+%backgroundcolor=\color{Cipher!30},
+%breaklines=true,
+%keywordstyle=\color{blue},
+%resetmargins=true,
+%}
+
+
+
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Macro-- and microevolutionary},
+  pdfauthor={Dylan Padilla },
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Macro-- and microevolutionary}
+\author{\linebreak \linebreak Dylan Padilla \linebreak}
+\date{G. Evelyn Hutchinson Postdoctoral Associate
+\linebreak \Yale University \linebreak Oct 29, 2026}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{Overview}
+\phantomsection\label{overview}
+\begin{itemize}[<+->]
+\item
+  Who I am
+\item
+  Understanding evolution from two different approaches
+\item
+  Interplay between demographic processes and selection
+\item
+  Interaction between fitness and genetic diversity may lead to high
+  diversification
+\end{itemize}
+\end{frame}
+
+\end{document}

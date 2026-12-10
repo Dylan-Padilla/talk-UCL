@@ -1,0 +1,436 @@
+---
+title: "Bridging Micro- and Macroevolution: Genetic Constraints, Behavioral Ecology, and the Pace of Diversification"
+
+author:
+
+- \linebreak \linebreak \href{https://dylanpadilla.netlify.app/}{Dylan Padilla}
+
+date:
+
+- G. Evelyn Hutchinson Postdoctoral Associate \linebreak Yale Institute for Biospheric Studies (YIBS) \linebreak Nov 19, 2026
+
+output:
+  beamer_presentation:
+      incremental: true
+      slide_level: 2
+      includes:
+         in_header: style.tex
+aspectratio: 1610
+---
+
+```{r setup, include = FALSE}
+
+library(rmarkdown)
+library(xaringan)
+library(xaringanExtra)
+library(knitr)
+library(icons)
+library(emo)
+library(lattice)
+require(phylopath)
+require(ggplot2)
+require(gridExtra)
+require(grid)
+require(ggraph)
+require(phylolm)
+
+## preset code chunk options
+
+knitr::opts_chunk$set(dpi = 300,            # ensures high resolution images
+                      echo = FALSE,         # FALSE: code chunks don't show
+                      warning = FALSE,      # FALSE: suppresses warning messages
+                      error = FALSE,       # FALSE: Suppresses error messages
+                      fig.align = "center")
+
+```
+
+
+
+***
+
+## Overview
+
+- Introduction: Understanding evolution from two different approaches
+
+- Case study 1: Interplay between demographic processes and selection
+
+- Case study 2: Interaction between fitness and genetic diversity may lead to high diversification
+
+
+## Who I am
+
+\begincols
+  \begincol{.48\textwidth}
+
+\justifying
+
+The scope of my research is broad, spanning key areas of biology such as population genetics and ecology
+
+  \endcol
+\begincol{.48\textwidth}
+
+\justifying
+
+![](imgs/intro.jpg){#id .class width=80% height=70%}
+
+  \endcol
+\endcols
+
+***
+
+## First steps
+
+![](imgs/intro1.JPG){#id .class width=80% height=70%}
+
+
+***
+
+## First steps
+
+![](imgs/intro1.JPG){#id .class width=80% height=70%}
+![](imgs/intro2.JPG){#id .class width=80% height=70%}
+
+
+***
+
+## First steps
+
+![](imgs/intro1.JPG){#id .class width=80% height=70%}
+![](imgs/intro2.JPG){#id .class width=80% height=70%}
+![](imgs/intro3.JPG){#id .class width=80% height=70%}
+
+***
+
+
+## More recently at ASU
+
+\centering
+
+![](imgs/lynch.jpg){#id .class width=80% height=70%}
+![](imgs/kerry.png){#id .class width=80% height=70%}
+
+***
+
+## More recently at ASU
+
+\centering
+
+![](imgs/jay.png){#id .class width=80% height=70%}
+![](imgs/anne.jpg){#id .class width=80% height=70%}
+
+
+## More recently at ASU
+
+\begincols
+  \begincol{.48\textwidth}
+
+\centering
+
+![](imgs/intro5.jpg){#id .class width=80% height=70%}
+
+  \endcol
+\begincol{.48\textwidth}
+
+\centering
+
+![](imgs/Drosophila.png){#id .class width=60% height=70%}
+
+  \endcol
+\endcols
+
+## Here at Yale
+
+\centering
+
+![](imgs/david.jpg){#id .class width=80% height=70%}
+![](imgs/martha.jpg){#id .class width=80% height=70%}
+
+
+# Introduction
+
+## Macroevolution and Microevolution
+
+\begincols
+  \begincol{.48\textwidth}
+
+\centering
+
+![](imgs/goldschmidt.png){#id .class width=80% height=70%}
+
+  \endcol
+\begincol{.48\textwidth}
+
+\centering
+
+![](imgs/dobzhansky.png){#id .class width=60% height=70%}
+
+  \endcol
+\endcols
+
+***
+
+## Macroevolution
+
+\begincols
+  \begincol{.48\textwidth}
+
+\justifying
+
+"Focuses on the long-term fate of species or higher-rank taxa through geologic time"
+
+  \endcol
+\begincol{.48\textwidth}
+
+\justifying
+
+
+  \endcol
+\endcols
+
+***
+
+## Macroevolution
+
+\begincols
+  \begincol{.48\textwidth}
+
+\justifying
+
+"Focuses on the long-term fate of species or higher-rank taxa through geologic time"
+
+\vspace{10px}
+
+It enables us to study trait evolution
+
+  \endcol
+\begincol{.48\textwidth}
+
+\centering
+
+![](imgs/finches.jpg){#id .class width=90% height=70%}
+
+  \endcol
+\endcols
+
+***
+
+## Microevolution
+
+\begincols
+  \begincol{.48\textwidth}
+
+\justifying
+
+"Deals with the processes that lead to evolutionary change and reproductive isolation within and among populations"
+
+
+  \endcol
+\begincol{.48\textwidth}
+
+\centering
+
+
+
+  \endcol
+\endcols
+
+***
+
+
+## Microevolution
+
+\begincols
+  \begincol{.48\textwidth}
+
+\justifying
+
+"Deals with the processes that lead to evolutionary change and reproductive isolation within and among populations"
+
+  \endcol
+\begincol{.48\textwidth}
+
+\centering
+
+![](imgs/microevolution.png){#id .class width=90% height=70%}
+
+  \endcol
+\endcols
+
+***
+
+\centering
+
+Let's run an activity real quick!
+
+***
+
+\centering
+
+![](imgs/Darwin.jpg)
+
+***
+
+## Mechanisms of evolutionary change
+
+- Mutation
+- Genetic drift
+- Migration
+- Recombination
+- Selection
+
+- Goal: To connect the knowledge of the mechanisms of evolution with the patterns observed across the tree of life, and those observed within and among populations
+
+
+# Case study 1
+
+***
+
+\centering
+
+\underline{Interplay between demographic processes and selection}
+
+***
+
+## What is demographic history
+
+In population genetics, demographic history refers to reconstructing a population's past changes in size, structure, and migration patterns using genetic data, revealing events like expansions, contractions, bottlenecks, or gene flow that shape current genetic diversity and evolutionary forces like selection
+
+***
+
+
+\centering
+
+![](imgs/effective-pop-size.png)
+
+***
+
+\centering
+
+![](imgs/wood-frog.png){
+
+***
+
+
+\centering
+
+![](imgs/admixture-map.pngadmixture-map.png)
+
+***
+
+\centering
+
+![](imgs/aRanSyl_adaptive_snps.png)
+
+***
+
+\centering
+
+![](imgs/GO.png)
+
+***
+
+\centering
+
+![](imgs/Ne_GO.png)
+
+
+***
+
+\centering
+
+Padilla Perez, D.J., Brady, L.K., Taft, J.M., Edelman, N.B., Arietta, A.Z.A., and Skelly, D.K., 2026. Gene flow and recent lineage colonization constrain genetic differentiation despite local adaptation. BioRxiv. doi: https://doi.org/10.64898/2026.08.15.745018. Under Review in Genetics.
+
+# Case study 2
+
+***
+
+\centering
+
+\underline{Interaction between fitness and genetic diversity may lead to high diversification of}
+
+\underline{active foragers}
+
+***
+
+\centering
+
+![](imgs/whiptail.jpg){#id .class width=80% height=70%}
+![](imgs/anole.jpg){#id .class width=80% height=70%}
+![](imgs/gecko.jpg){#id .class width=80% height=70%}
+
+
+***
+
+\centering
+
+![](imgs/humminbird.jpg){#id .class width=80% height=70%}
+![](imgs/kingfisher.jpg){#id .class width=80% height=70%}
+
+
+***
+
+\centering
+
+![](imgs/benthicfish.jpg){#id .class width=80% height=70%}
+![](imgs/alewives.jpg){#id .class width=80% height=70%}
+
+***
+
+\centering
+
+![](imgs/orbweaver.jpg){#id .class width=80% height=70%}
+![](imgs/jumpingspider.jpg){#id .class width=80% height=70%}
+
+
+***
+
+\centering
+
+![](imgs/tree.png)
+
+***
+
+\centering
+
+![](imgs/rugged-landscape.png)
+
+
+***
+
+\centering
+
+![](imgs/figure2_revised.png)
+
+
+***
+
+\centering
+
+![](imgs/figure3_revised.png)
+
+***
+
+\centering
+
+Padilla Perez, D.J., Munoz, M.M., and Skelly, D.K., 2026. Interaction Between Fitness and Genetic Diversity May Lead to the Relatively High Diversification of Active Foragers. EcoEvoRxiv. doi: https://doi.org/10.32942/X26D3R. Under Review in The American Naturalist.
+
+***
+
+\begincols
+  \begincol{.48\textwidth}
+
+\centering
+
+Questions?
+
+  \endcol
+\begincol{.48\textwidth}
+
+\centering
+
+![](imgs/yibs.jpg)
+
+  \endcol
+\endcols
+
+\centering
